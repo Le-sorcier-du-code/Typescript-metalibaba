@@ -4,6 +4,17 @@ import { getAllArticles } from "../redux/actions/article.actions"
 import { ArticleCard } from "./ArticleCard"
 import { isEmpty } from "../Utils"
 
+interface Article {
+  _id: string,
+  name: string,
+  typeArticle: string,
+  groupe: string,
+  price: number,
+  picture: string,
+  likers: number,
+  dislikers: number
+}
+
 export const Searcher = () => {
 
     type appDispatch = () => any
@@ -14,17 +25,17 @@ export const Searcher = () => {
 
     useEffect(()=> {
         getAllArticles(articles, dispatch)
-    }, [search])
+    }, [articles, dispatch, search])
 
     const handleSearchChange = (e: any) => {
         setSearch(e.target.value)
 
-        const result = articles.filter((article: any)=> article.name.toLowerCase()
+        const filteredArticles = articles.filter((article: Article)=> article.name.toLowerCase()
         .includes(search.toLowerCase()) 
         || article.groupe.toLowerCase().includes(search.toLowerCase())
         || article.typeArticle.toLowerCase().includes(search.toLowerCase()))
 
-        setSearch(result)
+        setSearch(filteredArticles)
     }
   return (
     <div className='flex justify-center'>
@@ -35,7 +46,7 @@ export const Searcher = () => {
 
       <div>
         { !isEmpty(articles[0]) && search !="" ? (
-          articles.map((article:any) => {
+          articles.map((article: Article) => {
             if (article.name.includes(search)){
               <ArticleCard articleProps={article} key={article._id}/>
             }
