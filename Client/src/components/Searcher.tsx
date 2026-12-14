@@ -19,6 +19,7 @@ export const Searcher = () => {
 
     type appDispatch = () => any
     const [search, setSearch] = useState("")
+    const [filteredArticles, setFilteredArticles] = useState<Article[]>([])
     const articles = useSelector((state: any) => state.allArticleReducer)
     const useAppDispatch = () => useDispatch<appDispatch>()
     const dispatch = useAppDispatch()
@@ -27,15 +28,16 @@ export const Searcher = () => {
         getAllArticles(articles, dispatch)
     }, [articles, dispatch, search])
 
-    const handleSearchChange = (e: any) => {
-        setSearch(e.target.value)
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value
+        setSearch(value)
 
-        const filteredArticles = articles.filter((article: Article)=> article.name.toLowerCase()
+        const filtered = articles.filter((article: Article)=> article.name.toLowerCase()
         .includes(search.toLowerCase()) 
         || article.groupe.toLowerCase().includes(search.toLowerCase())
         || article.typeArticle.toLowerCase().includes(search.toLowerCase()))
 
-        setSearch(filteredArticles)
+        setFilteredArticles(filtered)
     }
   return (
     <div className='flex justify-center'>
@@ -45,13 +47,14 @@ export const Searcher = () => {
       </form>
 
       <div>
-        { !isEmpty(articles[0]) && search !="" ? (
-          articles.map((article: Article) => {
-            if (article.name.includes(search)){
-              <ArticleCard articleProps={article} key={article._id}/>
-            }
-          })
-        ): ""}
+        {!isEmpty(articles) && search !== "" &&
+          filteredArticles.map((article) => (
+            <ArticleCard
+              articleProps={article}
+              key={article._id}
+            />
+          ))
+        }
       </div>
     </div>
   )
