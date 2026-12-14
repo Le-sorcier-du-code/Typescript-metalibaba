@@ -12,14 +12,14 @@ type cartProps = {
     quantityAdded: number
 }
 export const addToCart = ({cart, newProduct, quantityAdded} : cartProps, dispatch:any) => {
-        let same = cart.findIndex((cartIndexFound: any) => cartIndexFound.id === newProduct.id)
+        const same = cart.findIndex((cartIndexFound: any) => cartIndexFound.id === newProduct.id)
         if (same === -1) {
             newProduct.quantity = quantityAdded
             cart.push(newProduct)
         } else {
             cart[same].quantity += quantityAdded
         }
-        let localCart = JSON.stringify(cart)
+        const localCart = JSON.stringify(cart)
         window.localStorage.setItem("metalibaba", localCart)
 
         dispatch({
@@ -29,7 +29,7 @@ export const addToCart = ({cart, newProduct, quantityAdded} : cartProps, dispatc
 }
 
 export const deleteFromCart = ({cart, product} : cartProps, dispatch:any) => {
-        let newCart = cart.filter((filteredCart: any) => filteredCart.id !== product.id)
+        const newCart = cart.filter((filteredCart: any) => filteredCart.id !== product.id)
         dispatch({
             type: MODIFY_CART,
             payload: newCart,

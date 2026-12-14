@@ -1,5 +1,16 @@
 
-export const ArticleCard = (articleProps: any) => {
+interface ArticleProps {
+  _id: string;
+  name: string;
+  typeArticle: string;
+  groupe: string;
+  price: number;
+  picture: string;
+  likers: number;
+  dislikers: number;
+}
+
+export const ArticleCard = ({articleProps}: {articleProps: ArticleProps}) => {
   return (
     <div key={articleProps._id} className="flex flex-col">
       <div> { articleProps._id ? (

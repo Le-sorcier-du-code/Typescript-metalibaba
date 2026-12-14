@@ -12,14 +12,14 @@ const calculateTotalPrice = (cart:any) => {
     let priceTotal = 0
 
     for (let i = 0; i < cart.length; i++) {
-        let total = parseFloat(cart[i].price) * parseInt(cart[i].quantityInCart)
+        const total = parseFloat(cart[i].price) * parseInt(cart[i].quantityInCart)
         priceTotal += total
     }
 
     return priceTotal
 }
 
-let totalPrice = calculateTotalPrice(localCart)
+const totalPrice = calculateTotalPrice(localCart)
 
 const initialState = {
     cart: localCart,
@@ -29,7 +29,7 @@ const initialState = {
 export const cartReducer = (state = initialState, action:any) => {
     switch (action.type) {
         case MODIFY_CART:
-            let totalPrice = calculateTotalPrice(action.payload)
+            const totalPrice = calculateTotalPrice(action.payload)
 
             return { cart : action.payload, totalPrice: totalPrice}
         
