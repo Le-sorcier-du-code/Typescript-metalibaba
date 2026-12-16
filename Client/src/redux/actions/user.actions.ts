@@ -17,7 +17,7 @@ type userProps ={
 
 export const getUser = (uid: string, dispatch:any) => {
         return axios 
-            .get(`${process.env.REACT_APP_API_URL}api/user/${uid}`)
+            .get(`${import.meta.env.REACT_APP_API_URL}api/user/${uid}`)
             .then((res) => {
                 dispatch({type: GET_USER, payload: res.data})
             })
@@ -27,7 +27,7 @@ export const getUser = (uid: string, dispatch:any) => {
 export const updateUser = ({userId, name, adress, email} : userProps, dispatch: any) => {   
         return axios({
             method:"put",
-            url:`${process.env.REACT_APP_API_URL}api/user` + userId,
+            url:`${import.meta.env.REACT_APP_API_URL}api/user` + userId,
             data: {name, adress, email}
         })
         .then(()=> {
@@ -37,14 +37,14 @@ export const updateUser = ({userId, name, adress, email} : userProps, dispatch: 
 
 export const uploadPicture = (data: any, id: string, dispatch:any) => {
         return axios 
-            .post(`${process.env.REACT_APP_API_URL}api/user/upload-userPic`, data)
+            .post(`${import.meta.env.REACT_APP_API_URL}api/user/upload-userPic`, data)
             .then((res)=> {
                 if (res.data.errors) {
                     dispatch({type: GET_USER_ERRORS, payload: res.data.errors})
                 } else {
                     dispatch ({ type: GET_USER_ERRORS, payload: ""})
                     return axios
-                    .get(`${process.env.REACT_APP_API_URL}api/user/${id}`)
+                    .get(`${import.meta.env.REACT_APP_API_URL}api/user/${id}`)
                     .then((res)=> {
                         dispatch({ type: UPLOAD_PICTURE, payload: res.data.picture})
                     })
@@ -56,7 +56,7 @@ export const uploadPicture = (data: any, id: string, dispatch:any) => {
 export const updatePassword = (userId: string, password: string, dispatch:any) => {
         return axios({
             method:"put",
-            url: `${process.env.REACT_APP_API_URL}api/user` + userId,
+            url: `${import.meta.env.REACT_APP_API_URL}api/user` + userId,
             data: {password}
         })
         .then(()=> {
@@ -68,7 +68,7 @@ export const updatePassword = (userId: string, password: string, dispatch:any) =
 export const deleteUser = ({userId, name, email, adress, password} : userProps, dispatch:any) => {
         return axios({
             method:"delete",
-            url: `${process.env.REACT_APP_API_URL}api/user/${userId}`,
+            url: `${import.meta.env.REACT_APP_API_URL}api/user/${userId}`,
             data: {name, email, adress, password}
         })
         .then(()=> {
