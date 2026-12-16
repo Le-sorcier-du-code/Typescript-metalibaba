@@ -29,11 +29,11 @@ app.use(cookieParser())
 
 app.get("*", checkUser)
 app.get("jwtid", requireAuth, (res) => {
-    res.statusCode(200).send(res.locals.user_id)
+    res.statusCode(200).send(res.locals.user_id ?? res.locals.user?._id)
 })
 
-app.use("api/user", userRoutes)
-app.use("api/article", articleRoutes)
+app.use("/api/user", userRoutes)
+app.use("/api/article", articleRoutes)
 
 app.listen(process.env.PORT, () => {
     console.log(`La scène est en place au port ${process.env.PORT}`)
