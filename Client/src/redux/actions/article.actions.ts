@@ -1,4 +1,5 @@
 import axios from "axios";
+import { Dispatch } from "redux";
 
 export const GET_ARTICLE = "GET_ARTICLE"
 export const GET_ALL_ARTICLES = "GET_ALL_ARTICLES"
@@ -28,7 +29,7 @@ type articlesProps = {
     dislikers:[string],
 }
 
-export const getAllArticles = (num:number, dispatch:any) => {
+export const getAllArticles = (num:number, dispatch:Dispatch) => {
         return axios 
             .get(`${import.meta.env.REACT_APP_API_URL}api/article`)
             .then((res)=> {
@@ -38,16 +39,16 @@ export const getAllArticles = (num:number, dispatch:any) => {
             .catch((err) => window.alert(err))
 }
 
-export const getArticle = (articleId: string, dispatch:any) => {
+export const getArticle = (articleId: string, dispatch:Dispatch) => {
         return axios
-            .get(`${import.meta.env.REACT_APP_API_URL}api/article/:id`)
+            .get(`${import.meta.env.REACT_APP_API_URL}api/article/${articleId}`)
             .then(()=> {
                 dispatch({type:GET_ARTICLE, payload:articleId})
             })
             .catch((err)=> window.alert(err))
 }
 
-export const addArticle = (data: any, dispatch:any) => {
+export const addArticle = (data: Dispatch, dispatch:Dispatch) => {
         return axios 
             .post(`${import.meta.env.REACT_APP_API_URL}api/article`, data)
             .then((res)=> {
@@ -65,7 +66,7 @@ export const updateArticle = ({
     typeArticle,
     groupe,
     price
-} : articlesProps , dispatch:any
+} : articlesProps , dispatch:Dispatch
 ) => {
         return axios({
             method:"put",
@@ -81,7 +82,7 @@ export const updateArticle = ({
         .catch((err)=> window.alert(err))
 }
 
-export const uploadPicture = (data: any, articleId: string , dispatch:any) => {
+export const uploadPicture = (data: Dispatch, articleId: string , dispatch:Dispatch) => {
         return axios 
             .post(`${import.meta.env.REACT_APP_API_URL}api/article/upload-articlePic`, data)
             .then((res)=> {
@@ -101,7 +102,7 @@ export const uploadPicture = (data: any, articleId: string , dispatch:any) => {
 
 export const deleteArticle = ({
     articleId, picture, name, typeArticle, groupe, price
-} : articlesProps, dispatch:any) => {
+} : articlesProps, dispatch:Dispatch) => {
         return axios ({
             method:"delete",
             url:`${import.meta.env.REACT_APP_API_URL}api/article/${articleId}`,
@@ -112,7 +113,7 @@ export const deleteArticle = ({
         })
 }
 
-export const likeArticle = (articleId: string, userId: string, dispatch:any) => {
+export const likeArticle = (articleId: string, userId: string, dispatch:Dispatch) => {
         return axios({
             method: "patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/like-article`+ articleId,
@@ -124,7 +125,7 @@ export const likeArticle = (articleId: string, userId: string, dispatch:any) => 
         .catch((err)=> window.alert(err))
 }
 
-export const unlikeArticle = (articleId: string, userId: string, dispatch:any) => {
+export const unlikeArticle = (articleId: string, userId: string, dispatch:Dispatch) => {
         return axios({
             method: "patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/unlike-article`+ articleId,
@@ -136,7 +137,7 @@ export const unlikeArticle = (articleId: string, userId: string, dispatch:any) =
         .catch((err)=> window.alert(err))
 }
 
-export const dislikeArticle = (articleId: string, userId: string, dispatch:any) => {
+export const dislikeArticle = (articleId: string, userId: string, dispatch:Dispatch) => {
         return axios({
             method: "patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/dislike-article`+ articleId,
@@ -148,7 +149,7 @@ export const dislikeArticle = (articleId: string, userId: string, dispatch:any) 
         .catch((err)=> window.alert(err))
 }
 
-export const undislikeArticle = (articleId: string, userId: string, dispatch:any) => {
+export const undislikeArticle = (articleId: string, userId: string, dispatch:Dispatch) => {
         return axios({
             method: "patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/undislike-article`+ articleId,
@@ -161,7 +162,7 @@ export const undislikeArticle = (articleId: string, userId: string, dispatch:any
 }
 
 export const addCommentArticle = (articleId: string, commentId: string, commenterId: string, text: string, commenterName: string
-    ,dispatch:any) => {
+    ,dispatch:Dispatch) => {
         return axios({
             method:"patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/comment-article/${articleId}`,
@@ -173,7 +174,7 @@ export const addCommentArticle = (articleId: string, commentId: string, commente
         .catch((err)=> window.alert(err))
 }
 
-export const editCommentArticle = (articleId: string, commentId: string, text: string, dispatch:any) => {
+export const editCommentArticle = (articleId: string, commentId: string, text: string, dispatch:Dispatch) => {
         return axios({
             method:"patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/edit-comment-article/${articleId}`,
@@ -185,7 +186,7 @@ export const editCommentArticle = (articleId: string, commentId: string, text: s
         .catch((err)=> window.alert(err))
 }
 
-export const deleteCommentArticle = (articleId:string, commentId:string, dispatch:any) => {
+export const deleteCommentArticle = (articleId:string, commentId:string, dispatch:Dispatch) => {
         return axios({
             method:"patch",
             url: `${import.meta.env.REACT_APP_API_URL}api/article/delete-comment-article/${articleId}`,
