@@ -30,7 +30,7 @@ type articlesProps = {
 
 export const getAllArticles = (num:number, dispatch:any) => {
         return axios 
-            .get(`${process.env.REACT_APP_API_URL}api/article`)
+            .get(`${import.meta.env.REACT_APP_API_URL}api/article`)
             .then((res)=> {
                 dispatch ({type: GET_ARTICLE, payload: num})
                 dispatch({type:GET_ALL_ARTICLES, payload: res.data})
@@ -40,7 +40,7 @@ export const getAllArticles = (num:number, dispatch:any) => {
 
 export const getArticle = (articleId: string, dispatch:any) => {
         return axios
-            .get(`${process.env.REACT_APP_API_URL}api/article/:id`)
+            .get(`${import.meta.env.REACT_APP_API_URL}api/article/:id`)
             .then(()=> {
                 dispatch({type:GET_ARTICLE, payload:articleId})
             })
@@ -49,7 +49,7 @@ export const getArticle = (articleId: string, dispatch:any) => {
 
 export const addArticle = (data: any, dispatch:any) => {
         return axios 
-            .post(`${process.env.REACT_APP_API_URL}api/article`, data)
+            .post(`${import.meta.env.REACT_APP_API_URL}api/article`, data)
             .then((res)=> {
                 if (res.data.errors) {
                     dispatch({type: GET_ARTICLE_ERROR, payload: res.data.errors})
@@ -69,7 +69,7 @@ export const updateArticle = ({
 ) => {
         return axios({
             method:"put",
-            url:`${process.env.REACT_APP_API_URL}api/article/${articleId}`,
+            url:`${import.meta.env.REACT_APP_API_URL}api/article/${articleId}`,
             data: { name, typeArticle, groupe, price},
         })
         .then(()=> {
@@ -83,14 +83,14 @@ export const updateArticle = ({
 
 export const uploadPicture = (data: any, articleId: string , dispatch:any) => {
         return axios 
-            .post(`${process.env.REACT_APP_API_URL}api/article/upload-articlePic`, data)
+            .post(`${import.meta.env.REACT_APP_API_URL}api/article/upload-articlePic`, data)
             .then((res)=> {
                 if (res.data.errors) {
                     dispatch({type: GET_ARTICLE_ERROR, payload: res.data.errors})
                 } else {
                     dispatch ({ type: GET_ARTICLE_ERROR, payload: ""})
                     return axios
-                    .get(`${process.env.REACT_APP_API_URL}api/article/${articleId}`)
+                    .get(`${import.meta.env.REACT_APP_API_URL}api/article/${articleId}`)
                     .then((res)=> {
                         dispatch({ type: UPLOAD_ARTICLE_PICTURE, payload: res.data.picture})
                     })
@@ -104,7 +104,7 @@ export const deleteArticle = ({
 } : articlesProps, dispatch:any) => {
         return axios ({
             method:"delete",
-            url:`${process.env.REACT_APP_API_URL}api/article/${articleId}`,
+            url:`${import.meta.env.REACT_APP_API_URL}api/article/${articleId}`,
             data: {picture, name, typeArticle, groupe, price}
         })
         .then(()=> {
@@ -115,7 +115,7 @@ export const deleteArticle = ({
 export const likeArticle = (articleId: string, userId: string, dispatch:any) => {
         return axios({
             method: "patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/like-article`+ articleId,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/like-article`+ articleId,
             data: {id:userId}
         })
         .then(()=> {
@@ -127,7 +127,7 @@ export const likeArticle = (articleId: string, userId: string, dispatch:any) => 
 export const unlikeArticle = (articleId: string, userId: string, dispatch:any) => {
         return axios({
             method: "patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/unlike-article`+ articleId,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/unlike-article`+ articleId,
             data: {id:userId}
         })
         .then(()=> {
@@ -139,7 +139,7 @@ export const unlikeArticle = (articleId: string, userId: string, dispatch:any) =
 export const dislikeArticle = (articleId: string, userId: string, dispatch:any) => {
         return axios({
             method: "patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/dislike-article`+ articleId,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/dislike-article`+ articleId,
             data: {id:userId}
         })
         .then(()=> {
@@ -151,7 +151,7 @@ export const dislikeArticle = (articleId: string, userId: string, dispatch:any) 
 export const undislikeArticle = (articleId: string, userId: string, dispatch:any) => {
         return axios({
             method: "patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/undislike-article`+ articleId,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/undislike-article`+ articleId,
             data: {id:userId}
         })
         .then(()=> {
@@ -164,7 +164,7 @@ export const addCommentArticle = (articleId: string, commentId: string, commente
     ,dispatch:any) => {
         return axios({
             method:"patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/comment-article/${articleId}`,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/comment-article/${articleId}`,
             data: {commentId, commenterId, text, commenterName}
         })
         .then(()=> {
@@ -176,7 +176,7 @@ export const addCommentArticle = (articleId: string, commentId: string, commente
 export const editCommentArticle = (articleId: string, commentId: string, text: string, dispatch:any) => {
         return axios({
             method:"patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/edit-comment-article/${articleId}`,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/edit-comment-article/${articleId}`,
             data: { commentId, text}
         })
         .then(()=> {
@@ -188,7 +188,7 @@ export const editCommentArticle = (articleId: string, commentId: string, text: s
 export const deleteCommentArticle = (articleId:string, commentId:string, dispatch:any) => {
         return axios({
             method:"patch",
-            url: `${process.env.REACT_APP_API_URL}api/article/delete-comment-article/${articleId}`,
+            url: `${import.meta.env.REACT_APP_API_URL}api/article/delete-comment-article/${articleId}`,
             data:{commentId},
         })
         .then(()=> {
