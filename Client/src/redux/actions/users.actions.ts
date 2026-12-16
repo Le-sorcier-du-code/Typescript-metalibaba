@@ -1,8 +1,9 @@
 import axios from "axios";
+import { Dispatch } from "redux";
 
 export const GET_USERS = "GET_USERS"
 
-export const getUsers = (dispatch:any) => {
+export const getUsers = (dispatch:Dispatch) => {
         return axios
             .get(`${import.meta.env.REACT_APP_API_URL}api/user`)
             .then((res)=> {
