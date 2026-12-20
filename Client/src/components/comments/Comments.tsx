@@ -5,35 +5,60 @@ import {EditDeleteComment} from "./EditDeleteComment";
 import {isEmpty} from "../../Utils"
 
 
+interface User {
+  _id: string;
+  name: string;
+  picture?: string;
+}
 
-export const Comments = (commentProps: any) => {
+interface Comment {
+  _id: string;
+  commenterId: string;
+  commenterName: string;
+  text: string;
+  articleId?: string;
+}
+
+interface Article {
+  _id: string;
+  comments?: Comment[];
+}
+
+/** État Redux minimal pour ce composant */
+interface RootState {
+  userReducer: User;
+  articleReducer: Article;
+  allUsersReducer: User[];
+}
+
+export const Comments = (commentProps: Comment) => {
 
   type appDispatch = () => any
 
   const [commentText, setCommentText] = useState("")
-  const user = useSelector((state: any) => state.userReducer)
-  const article = useSelector((state:any) => state.articleReducer)
-  const users = useSelector((state: any)=> state.allUsersReducer)
+  const user = useSelector((state: RootState) => state.userReducer)
+  const article = useSelector((state: RootState) => state.articleReducer)
+  const users = useSelector((state: RootState) => state.allUsersReducer)
   const useAppDispatch = () => useDispatch<appDispatch>()
   const dispatch = useAppDispatch()
 
-  const handleComments = (e:any) => {
+  const handleComments = (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault()
 
       if (commentText) {
-          addCommentArticle(article._id, commentProps._id, user._id, commentText, user.name, dispatch)
-              .then(()=> getArticle(article._Id, dispatch))
+          addCommentArticle(article._id, commentProps.commenterId, user._id, commentText, user.name, dispatch)
+              .then(()=> getArticle(article._id, dispatch))
               .then(()=> setCommentText(""))
       }
   }
 
 return (
   <div>
-      {commentProps.comments.map((comment: any)=> {
+      {article.comments?.map((comment: Comment)=> {
           return (
               <div key={comment._id}>
                   <div>
-                      <img src={!isEmpty(users[0]) && users.map((user: any)=> {
+                      <img src={!isEmpty(users[0]) && users.map((user: User)=> {
                           if(user._id === comment.commenterId) return user.picture
                           else return null
                       })

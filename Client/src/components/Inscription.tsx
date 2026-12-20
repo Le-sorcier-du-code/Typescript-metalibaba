@@ -37,7 +37,7 @@ export const Inscription = () => {
     } else {
       await axios({
         method:"post",
-        url: `${process.env.REACT_APP_API_URL}api/user/register`,
+        url: `${import.meta.env.REACT_APP_API_URL}api/user/register`,
         data: {
           name,
           email,
