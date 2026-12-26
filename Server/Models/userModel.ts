@@ -6,6 +6,7 @@ export interface IUser extends Document {
   name: string;
   email: string;
   password: string;
+  role: "customer" | "admin";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -39,7 +40,13 @@ const userSchema = new Schema<IUser, IUserModel>(
       minlength: 6,
       maxlength: 1024,
     },
+
+    role: { 
+    type: String, 
+    default: "customer", 
+    required: true },
   },
+  
   {
     timestamps: true,
   }
