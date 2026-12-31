@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { getArticle } from "../redux/actions/article.actions";
 import { useDispatch, useSelector } from "react-redux";
+import type { Dispatch } from "redux";
 import { Comments } from "../components/comments/Comments";
 
 interface Article {
@@ -28,10 +29,9 @@ interface RootState {
 }
 
 export const ArticlePage = () => {
-    type appDispatch = () => any
+    const dispatch = useDispatch<Dispatch>();
     const article = useSelector((state: RootState) => state.articleReducer)
-    const useAppDispatch = () => useDispatch<appDispatch>()
-    const dispatch = useAppDispatch()
+   
   
     useEffect(()=> {
       getArticle(article._id, dispatch)
