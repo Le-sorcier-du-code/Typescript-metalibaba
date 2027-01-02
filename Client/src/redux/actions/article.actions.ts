@@ -29,11 +29,10 @@ type articlesProps = {
     dislikers:[string],
 }
 
-export const getAllArticles = (num:number, dispatch:Dispatch) => {
+export const getAllArticles = (dispatch:Dispatch) => {
         return axios 
             .get(`${import.meta.env.REACT_APP_API_URL}api/article`)
             .then((res)=> {
-                dispatch ({type: GET_ARTICLE, payload: num})
                 dispatch({type:GET_ALL_ARTICLES, payload: res.data})
             })
             .catch((err) => window.alert(err))

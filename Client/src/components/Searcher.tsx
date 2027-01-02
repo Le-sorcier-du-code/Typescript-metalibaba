@@ -15,18 +15,22 @@ interface Article {
   dislikers: number
 }
 
+interface RootState {
+  allArticleReducer: Article;
+}
+
 export const Searcher = () => {
 
     type appDispatch = () => any
     const [search, setSearch] = useState("")
     const [filteredArticles, setFilteredArticles] = useState<Article[]>([])
-    const articles = useSelector((state: any) => state.allArticleReducer)
+    const articles = useSelector((state: RootState) => state.allArticleReducer)
     const useAppDispatch = () => useDispatch<appDispatch>()
     const dispatch = useAppDispatch()
 
     useEffect(()=> {
-        getAllArticles(articles, dispatch)
-    }, [articles, dispatch, search])
+        getAllArticles( dispatch)
+    }, [dispatch, search])
 
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value
