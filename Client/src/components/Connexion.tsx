@@ -6,14 +6,14 @@ export const Connexion = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const handleLogin = (e:any) => {
+  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const emailError = document.querySelector(".email.error") as HTMLInputElement
     const passwordError = document.querySelector(".password.error") as HTMLInputElement
 
     axios({
       method:"post",
-      url: `${process.env.REACT_APP_API_URL}api/user/login`,
+      url: `${import.meta.env.REACT_APP_API_URL}api/user/login`,
       withCredentials: true,
       data: {
         email,
