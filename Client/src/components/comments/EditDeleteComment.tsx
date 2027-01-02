@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import {deleteCommentArticle, editCommentArticle} from "../../redux/actions/article.actions"
 import {useDispatch} from "react-redux"
 import { UidContext } from "../AppContext";
+import type { Dispatch } from "redux";
 
 
 type props = {
@@ -12,16 +13,14 @@ type props = {
 }
 
 export const EditDeleteComment = (props: props) => {
-  type appDispatch =() => any
+  const dispatch = useDispatch<Dispatch>();
 
   const [isAuthor, setIsAuthor] = useState(false)
   const [edit, setEdit] = useState(false)
   const [commentText, setCommentText] = useState(props.text)
   const uid = useContext(UidContext)
-  const useAppDispatch = () => useDispatch<appDispatch>()
-  const dispatch = useAppDispatch()
 
-  const handleEdit = (e:any)=> {
+  const handleEdit = (e: React.FormEvent<HTMLFormElement>)=> {
     e.preventDefault()
 
     if (commentText) {
@@ -42,7 +41,7 @@ export const EditDeleteComment = (props: props) => {
           }
       }
       checkAuthor()
-  }, [uid, props._id])
+  }, [uid, props.commenterId])
 
   return (
     <div>
