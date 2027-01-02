@@ -15,7 +15,7 @@ const UpdatePassword = () => {
     const userValid = async() => {
       const res = await axios({
         method:"get",
-        url: `${process.env.REACT_APP_API_URL}api/user/updatePassword/${id}/${token}`,
+        url: `${import.meta.env.REACT_APP_API_URL}api/user/updatePassword/${id}/${token}`,
         headers: {
           "Content-Type" :"application/json"
         }
@@ -48,7 +48,7 @@ const UpdatePassword = () => {
       } else {
         const res = await axios({
           method:"post",
-          url: `/${id}/${token}`,
+          url: `${import.meta.env.REACT_APP_API_URL}api/user/updatePassword/${id}/${token}`,
           headers: {
             "Content-Type": "application/json"
           },

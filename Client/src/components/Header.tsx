@@ -6,7 +6,34 @@ import { Squash as Hamburger } from "hamburger-react";
 import {Logout} from "./Logout"
 import { Connexion } from "./Connexion";
 import { Inscription } from "./Inscription";
-import * as ReactModal from "react-modal"
+import ReactModal from "react-modal";
+
+interface RootState {
+  userReducer: User;
+  cartReducer: Cart;
+}
+
+type User = {
+    userId: string,
+    name: string,
+    email: string,
+    adress: string,
+    password: string
+}
+
+interface ArticleOnCart {
+  _id: string;
+  picture: string;
+  name: string;
+  typeArticle: string;
+  groupe: string;
+  price: string;
+  totalPrice: string;
+}
+
+interface Cart {
+  cart: ArticleOnCart[];
+}
 
 export const Header = () => {
   const [hamburger, setHamburger] = useState(false)
@@ -17,8 +44,8 @@ export const Header = () => {
   
   const uid = useContext(UidContext)
 
-  const userData = useSelector((state: any)=> state.userReducer)
-  const cartData = useSelector((state: any)=> state.cartReducer)
+  const userData = useSelector((state: RootState)=> state.userReducer)
+  const cartData = useSelector((state: RootState)=> state.cartReducer)
 
   const switchConnexion = () => {
     setConnexionModal(!connexionModal) 
