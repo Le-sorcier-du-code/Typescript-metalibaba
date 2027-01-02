@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { getAllArticles } from "../redux/actions/article.actions"
 import { ArticleCard } from "./ArticleCard"
 import { isEmpty } from "../Utils"
+import {Dispatch} from "redux"
 
 interface Article {
   _id: string,
@@ -16,17 +17,17 @@ interface Article {
 }
 
 interface RootState {
-  allArticleReducer: Article;
+  allArticleReducer: Article[];
 }
 
 export const Searcher = () => {
 
-    type appDispatch = () => any
+  const dispatch = useDispatch <Dispatch>();
+
     const [search, setSearch] = useState("")
     const [filteredArticles, setFilteredArticles] = useState<Article[]>([])
     const articles = useSelector((state: RootState) => state.allArticleReducer)
-    const useAppDispatch = () => useDispatch<appDispatch>()
-    const dispatch = useAppDispatch()
+    
 
     useEffect(()=> {
         getAllArticles( dispatch)
