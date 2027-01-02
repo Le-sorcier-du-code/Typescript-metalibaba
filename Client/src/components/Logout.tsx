@@ -2,7 +2,7 @@ import axios from "axios"
 import * as cookie from "js-cookie"
 
 export const Logout = () => {
-  const removeCookie = (key:any) => {
+  const removeCookie = (key: string) => {
     if (window !== undefined) {
       cookie.remove(key, {expires: 1})
     }

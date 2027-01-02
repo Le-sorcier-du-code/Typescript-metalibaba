@@ -9,7 +9,7 @@ export const Inscription = () => {
   const [password, setPassword] = useState("")
   const [passwordControl, setPasswordControl] = useState("")
 
-  const handleRegister = async(e:any)=> {
+  const handleRegister = async(e: React.FormEvent<HTMLFormElement>)=> {
     e.preventDefault()
 
     const terms = document.getElementById("terms") as HTMLInputElement
@@ -44,7 +44,7 @@ export const Inscription = () => {
           address
         }
       })
-      .then((res:any)=> {
+      .then((res)=> {
         if (res.data.errors){
           nameError.innerHTML = res.data.errors.name 
           emailError.innerHTML = res.data.errors.email

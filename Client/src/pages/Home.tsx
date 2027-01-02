@@ -4,11 +4,27 @@ import { ArticleCard } from "../components/ArticleCard"
 import {getAllArticles} from "../redux/actions/article.actions"
 import {isEmpty} from "../Utils"
 
+interface Article {
+  _id: string;
+  picture: string;
+  name: string;
+  typeArticle: string;
+  groupe: string;
+  price: string;
+  likers: string[];
+  dislikers: string[];
+  comments: Comment[];
+}
+
+interface RootState {
+  allArticleReducer: Article;
+}
+
 export const Home = () => {
     const [loadCard, setLoadCard] = useState(false)
     const [count, setCount] = useState(0)
     const dispatch = useDispatch()
-    const articles = useSelector((state:any)=> state.allArticleReducer)
+    const articles = useSelector((state:RootState)=> state.allArticleReducer)
   
   
     const loadMore = () => {
@@ -33,7 +49,7 @@ export const Home = () => {
         <div>
           <ul>
             {!isEmpty(articles[0]) &&
-              articles.map((article:any) => {
+              articles.map((article:Article) => {
                 return <ArticleCard articleProps={article} key={article._id}/>
             })}
           </ul>
